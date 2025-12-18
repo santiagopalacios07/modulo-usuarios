@@ -1,0 +1,314 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - SICABER</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --color-primary: #2D5F3F;
+            --color-primary-light: #4CAF50;
+            --color-secondary: #8B4513;
+            --color-dark: #1A1A1A;
+            --color-white: #FFFFFF;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2D5F3F 0%, #1A1A1A 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decoración de fondo */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(139, 69, 19, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+
+        @@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .login-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @@keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .login-subtitle {
+            font-size: 1rem;
+            margin: 0.5rem 0 0;
+            opacity: 0.9;
+        }
+
+        .login-body {
+            padding: 2.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 0.2rem rgba(45, 95, 63, 0.25);
+        }
+
+        .input-group-text {
+            background-color: transparent;
+            border: 2px solid #E0E0E0;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            color: var(--color-primary);
+        }
+
+        .input-group .form-control {
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .input-group:focus-within .input-group-text {
+            border-color: var(--color-primary);
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            border: none;
+            color: var(--color-white);
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(45, 95, 63, 0.3);
+            width: 100%;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 95, 63, 0.4);
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+        }
+
+        .btn-register {
+            background-color: var(--color-secondary);
+            border: none;
+            color: var(--color-white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-register:hover {
+            background-color: #A0826D;
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .login-footer {
+            text-align: center;
+            color: #666;
+        }
+
+        .link-forgot {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .link-forgot:hover {
+            color: var(--color-primary-light);
+            text-decoration: underline;
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+            border-left: 4px solid #dc3545;
+            background-color: rgba(220, 53, 69, 0.1);
+            padding: 1rem;
+            animation: shake 0.5s;
+        }
+
+        @@keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4 login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="login-icon">
+                            <i class="bi bi-cup-hot-fill"></i>
+                        </div>
+                        <h1 class="login-title">SICABER</h1>
+                        <p class="login-subtitle">Sistema Integral de Cafetería</p>
+                    </div>
+
+                    <div class="login-body">
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-custom d-flex align-items-center mb-4">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <div>@ViewBag.Error</div>
+                            </div>
+                        }
+
+                        <form asp-action="Login" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="bi bi-envelope me-2"></i>Correo Electrónico
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-at"></i>
+                                    </span>
+                                    <input type="email" name="correo" class="form-control" 
+                                           placeholder="usuario@sicaber.com" required autofocus />
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="bi bi-lock me-2"></i>Contraseña
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-key"></i>
+                                    </span>
+                                    <input type="password" name="password" class="form-control" 
+                                           placeholder="••••••••" required />
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-login mb-3">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+                            </button>
+
+                            <div class="text-center">
+                                <a asp-action="RecuperarPassword" class="link-forgot">
+                                    <i class="bi bi-question-circle me-1"></i>¿Olvidaste tu contraseña?
+                                </a>
+                            </div>
+                        </form>
+
+                        <div class="divider">
+                            <span>O</span>
+                        </div>
+
+                        <div class="login-footer">
+                            <p class="mb-2">¿No tienes cuenta?</p>
+                            <a asp-action="Registro" class="btn btn-register">
+                                <i class="bi bi-person-plus me-2"></i>Crear Cuenta
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+                        <i class="bi bi-shield-check me-1"></i>
+                        Conexión segura
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

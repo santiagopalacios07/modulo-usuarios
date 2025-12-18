@@ -1,0 +1,190 @@
+﻿@{
+    ViewData["Title"] = "Dashboard Cajero";
+}
+
+<div class="container fade-in">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1>
+                        <i class="bi bi-cash-coin me-2" style="color: #4CAF50;"></i>Panel de Cajero
+                    </h1>
+                    <p class="text-muted">Bienvenido, @ViewBag.UsuarioNombre</p>
+                </div>
+                <div class="text-end">
+                    <span class="badge" style="background-color: #4CAF50; font-size: 1rem; padding: 0.75rem 1.25rem;">
+                        <i class="bi bi-calendar3 me-2"></i>@DateTime.Now.ToString("dd/MM/yyyy")
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas rápidas -->
+    <div class="row g-4 mb-5">
+        <!-- Ventas del día -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="p-3 rounded-circle" style="background-color: rgba(76, 175, 80, 0.1);">
+                                <i class="bi bi-graph-up-arrow" style="font-size: 2rem; color: #4CAF50;"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0">Ventas del Día</p>
+                            <h3 class="mb-0">$0.00</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transacciones -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="p-3 rounded-circle" style="background-color: rgba(45, 95, 63, 0.1);">
+                                <i class="bi bi-receipt" style="font-size: 2rem; color: var(--color-primary);"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0">Transacciones</p>
+                            <h3 class="mb-0">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Caja Actual -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="p-3 rounded-circle" style="background-color: rgba(139, 69, 19, 0.1);">
+                                <i class="bi bi-wallet2" style="font-size: 2rem; color: var(--color-secondary);"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0">Caja Actual</p>
+                            <h3 class="mb-0">$0.00</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promedio de venta -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="p-3 rounded-circle" style="background-color: rgba(255, 193, 7, 0.1);">
+                                <i class="bi bi-star-fill" style="font-size: 2rem; color: #FFC107;"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0">Promedio</p>
+                            <h3 class="mb-0">$0.00</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3><i class="bi bi-lightning-fill me-2"></i>Acciones Rápidas</h3>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <!-- Nueva Venta -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-cart-plus-fill" style="font-size: 3.5rem; color: #4CAF50;"></i>
+                    </div>
+                    <h4>Nueva Venta</h4>
+                    <p class="text-muted">Registra una nueva transacción</p>
+                    <a asp-action="Ventas" class="btn btn-success w-100">
+                        <i class="bi bi-plus-circle me-2"></i>Iniciar Venta
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cerrar Caja -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-lock-fill" style="font-size: 3.5rem; color: var(--color-secondary);"></i>
+                    </div>
+                    <h4>Cierre de Caja</h4>
+                    <p class="text-muted">Finaliza el turno y cierra caja</p>
+                    <a asp-action="CierreCaja" class="btn btn-secondary w-100">
+                        <i class="bi bi-lock me-2"></i>Cerrar Caja
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-clock-history" style="font-size: 3.5rem; color: var(--color-primary);"></i>
+                    </div>
+                    <h4>Historial</h4>
+                    <p class="text-muted">Ver transacciones anteriores</p>
+                    <a asp-action="Historial" class="btn btn-primary w-100">
+                        <i class="bi bi-list-ul me-2"></i>Ver Historial
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información útil -->
+    <div class="card border-0 bg-light">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5><i class="bi bi-info-circle me-2"></i>Información del Módulo</h5>
+                    <p class="text-muted mb-0">
+                        Desde este panel puedes gestionar todas las operaciones de caja: registrar ventas,
+                        consultar el historial de transacciones y realizar el cierre de caja al final de tu turno.
+                    </p>
+                </div>
+                <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+                    <i class="bi bi-cash-stack" style="font-size: 5rem; color: rgba(76, 175, 80, 0.2);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15) !important;
+        }
+</style>

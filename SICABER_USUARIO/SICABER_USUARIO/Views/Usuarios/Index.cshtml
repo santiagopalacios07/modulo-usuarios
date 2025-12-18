@@ -1,0 +1,378 @@
+﻿@model IEnumerable<SICABER.Models.Usuario>
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div class="container fade-in">
+    <!-- Mensajes de notificación -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>
+                <i class="bi bi-people-fill me-2"></i>Gestión de Usuarios
+            </h1>
+            <p class="text-muted">Administra todos los usuarios del sistema</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="bi bi-person-plus-fill me-2"></i>Nuevo Usuario
+            </a>
+        </div>
+    </div>
+
+    <!-- Estadísticas rápidas -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="p-3 rounded-circle" style="background-color: rgba(45, 95, 63, 0.1);">
+                                <i class="bi bi-people" style="font-size: 2rem; color: var(--color-primary);"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-0">@Model.Count()</h3>
+                            <p class="text-muted mb-0">Total Usuarios</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="p-3 rounded-circle" style="background-color: rgba(76, 175, 80, 0.1);">
+                                <i class="bi bi-person-check" style="font-size: 2rem; color: var(--color-primary-light);"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-0">@Model.Count(u => u.Estado)</h3>
+                            <p class="text-muted mb-0">Activos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="p-3 rounded-circle" style="background-color: rgba(139, 69, 19, 0.1);">
+                                <i class="bi bi-shield-check" style="font-size: 2rem; color: var(--color-secondary);"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="mb-0">@Model.Count(u => u.Rol == "Administrador")</h3>
+                            <p class="text-muted mb-0">Administradores</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0" id="searchInput"
+                               placeholder="Buscar por nombre, correo o rol..."
+                               onkeyup="filtrarTabla()">
+                    </div>
+                </div>
+                <div class="col-md-4 text-end mt-3 mt-md-0">
+                    <select class="form-select" id="filterEstado" onchange="filtrarTabla()">
+                        <option value="">Todos los estados</option>
+                        <option value="activo">Activos</option>
+                        <option value="inactivo">Inactivos</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="tablaUsuarios">
+                    <thead>
+                        <tr>
+                            <th>
+                                <i class="bi bi-person me-2"></i>Nombre Completo
+                            </th>
+                            <th>
+                                <i class="bi bi-envelope me-2"></i>Correo
+                            </th>
+                            <th>
+                                <i class="bi bi-shield me-2"></i>Rol
+                            </th>
+                            <th>
+                                <i class="bi bi-activity me-2"></i>Estado
+                            </th>
+                            <th class="text-center">
+                                <i class="bi bi-gear me-2"></i>Acciones
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle me-2">
+                                            @item.NombreCompleto?.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <strong>@item.NombreCompleto</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <i class="bi bi-envelope-fill me-2 text-muted"></i>
+                                    @item.Correo
+                                </td>
+                                <td>
+                                    @if (item.Rol == "Administrador")
+                                    {
+                                        <span class="badge bg-primary-custom">
+                                            <i class="bi bi-shield-fill-check me-1"></i>@item.Rol
+                                        </span>
+                                        @if (item.Correo == "admin@sicaber.com")
+                                        {
+                                            <span class="badge" style="background-color: #FFD700; color: #1A1A1A;">
+                                                <i class="bi bi-star-fill me-1"></i>Principal
+                                            </span>
+                                        }
+                                    }
+                                    else if (item.Rol == "Cajero")
+                                    {
+                                        <span class="badge" style="background-color: #4CAF50;">
+                                            <i class="bi bi-cash-coin me-1"></i>@item.Rol
+                                        </span>
+                                    }
+                                    else if (item.Rol == "Barista")
+                                    {
+                                        <span class="badge" style="background-color: var(--color-secondary);">
+                                            <i class="bi bi-cup-hot-fill me-1"></i>@item.Rol
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge" style="background-color: #6c757d;">
+                                            <i class="bi bi-person-fill me-1"></i>@item.Rol
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.Estado)
+                                    {
+                                        <span class="badge badge-success">
+                                            <i class="bi bi-check-circle-fill me-1"></i>Activo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger">
+                                            <i class="bi bi-x-circle-fill me-1"></i>Inactivo
+                                        </span>
+                                    }
+                                    @* Toggle rápido de estado (solo si no es admin principal) *@
+                                    @if (item.Correo != "admin@sicaber.com")
+                                    {
+                                        <button class="btn btn-sm btn-link p-0 ms-2"
+                                                onclick="toggleEstado(@item.IdUsuario, @item.Estado.ToString().ToLower())"
+                                                title="Cambiar estado">
+                                            <i class="bi bi-arrow-repeat text-primary"></i>
+                                        </button>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.IdUsuario"
+                                           class="btn btn-sm btn-outline-primary" title="Ver detalles">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.IdUsuario"
+                                           class="btn btn-sm btn-outline-secondary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        @* 🔒 No mostrar botón de eliminar para el admin principal *@
+                                        @if (item.Correo != "admin@sicaber.com")
+                                        {
+                                            <a asp-action="Delete" asp-route-id="@item.IdUsuario"
+                                               class="btn btn-sm btn-outline-danger" title="Eliminar"
+                                               onclick="return confirm('¿Estás seguro de eliminar este usuario?');">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-sm btn-outline-secondary" disabled title="Usuario protegido">
+                                                <i class="bi bi-shield-lock"></i>
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+            <h4 class="mt-3 text-muted">No hay usuarios registrados</h4>
+            <p class="text-muted">Comienza agregando un nuevo usuario</p>
+            <a asp-action="Create" class="btn btn-primary mt-3">
+                <i class="bi bi-person-plus-fill me-2"></i>Crear Primer Usuario
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Estilos adicionales -->
+<style>
+    .avatar-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .btn-group .btn {
+        padding: 0.375rem 0.75rem;
+    }
+
+    .table tbody tr {
+        cursor: pointer;
+    }
+
+    #searchInput:focus {
+        box-shadow: none;
+        border-color: var(--color-primary);
+    }
+
+    .input-group-text {
+        background-color: white;
+        color: var(--color-primary);
+    }
+</style>
+
+<!-- Script de búsqueda y toggle de estado -->
+<script>
+    function filtrarTabla() {
+        var input = document.getElementById('searchInput');
+        var filter = input.value.toUpperCase();
+        var estadoFilter = document.getElementById('filterEstado').value;
+        var table = document.getElementById('tablaUsuarios');
+        var tr = table.getElementsByTagName('tr');
+
+        for (var i = 1; i < tr.length; i++) {
+            var tdNombre = tr[i].getElementsByTagName('td')[0];
+            var tdCorreo = tr[i].getElementsByTagName('td')[1];
+            var tdRol = tr[i].getElementsByTagName('td')[2];
+            var tdEstado = tr[i].getElementsByTagName('td')[3];
+
+            if (tdNombre && tdCorreo && tdRol && tdEstado) {
+                var txtNombre = tdNombre.textContent || tdNombre.innerText;
+                var txtCorreo = tdCorreo.textContent || tdCorreo.innerText;
+                var txtRol = tdRol.textContent || tdRol.innerText;
+                var txtEstado = tdEstado.textContent || tdEstado.innerText;
+
+                var matchSearch = (txtNombre.toUpperCase().indexOf(filter) > -1) ||
+                                (txtCorreo.toUpperCase().indexOf(filter) > -1) ||
+                                (txtRol.toUpperCase().indexOf(filter) > -1);
+
+                var matchEstado = true;
+                if (estadoFilter === 'activo') {
+                    matchEstado = txtEstado.toUpperCase().indexOf('ACTIVO') > -1;
+                } else if (estadoFilter === 'inactivo') {
+                    matchEstado = txtEstado.toUpperCase().indexOf('INACTIVO') > -1;
+                }
+
+                if (matchSearch && matchEstado) {
+                    tr[i].style.display = '';
+                } else {
+                    tr[i].style.display = 'none';
+                }
+            }
+        }
+    }
+
+    // Función para cambiar el estado del usuario (toggle)
+    function toggleEstado(idUsuario, estadoActual) {
+        const nuevoEstado = !estadoActual;
+        const mensaje = nuevoEstado ? 'activar' : 'desactivar';
+
+        if (confirm(`¿Estás seguro de ${mensaje} este usuario?`)) {
+            // Crear formulario dinámico para enviar la petición
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/Usuarios/ToggleEstado';
+
+            const inputId = document.createElement('input');
+            inputId.type = 'hidden';
+            inputId.name = 'id';
+            inputId.value = idUsuario;
+
+            const inputEstado = document.createElement('input');
+            inputEstado.type = 'hidden';
+            inputEstado.name = 'nuevoEstado';
+            inputEstado.value = nuevoEstado;
+
+            // Token anti-falsificación
+            const token = document.querySelector('input[name="__RequestVerificationToken"]');
+            if (token) {
+                const inputToken = document.createElement('input');
+                inputToken.type = 'hidden';
+                inputToken.name = '__RequestVerificationToken';
+                inputToken.value = token.value;
+                form.appendChild(inputToken);
+            }
+
+            form.appendChild(inputId);
+            form.appendChild(inputEstado);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+</script>
+
+<!-- Token anti-falsificación para el toggle -->
+@Html.AntiForgeryToken()

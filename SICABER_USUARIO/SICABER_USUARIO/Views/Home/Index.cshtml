@@ -1,0 +1,173 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container fade-in">
+    <!-- Hero Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <div class="card shadow-custom border-0">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-cup-hot-fill text-primary-custom" style="font-size: 4rem;"></i>
+                    <h1 class="display-4 mt-3 mb-3">Bienvenido a SICABER</h1>
+                    <p class="lead text-muted">Sistema Integral de Cafetería Berlín</p>
+                    <p class="text-muted">Gestiona eficientemente tu cafetería con nuestro sistema completo</p>
+
+                    @if (Context.Session.GetString("UsuarioNombre") == null)
+                    {
+                        <div class="mt-4">
+                            <a asp-controller="Acceso" asp-action="Login" class="btn btn-primary btn-lg me-2">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+                            </a>
+                            <a asp-controller="Acceso" asp-action="Registro" class="btn btn-outline-primary btn-lg">
+                                <i class="bi bi-person-plus me-2"></i>Registrarse
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Context.Session.GetString("UsuarioNombre") != null)
+    {
+        <!-- Dashboard para usuarios logueados -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="mb-4">
+                    <i class="bi bi-speedometer2 me-2"></i>Panel de Control
+                </h2>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <!-- Card Gestión de Usuarios -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-people-fill" style="font-size: 3rem; color: var(--color-primary);"></i>
+                        </div>
+                        <h4>Gestión de Usuarios</h4>
+                        <p class="text-muted">Administra usuarios del sistema</p>
+                        <a asp-controller="Usuarios" asp-action="Index" class="btn btn-primary w-100">
+                            <i class="bi bi-arrow-right-circle me-2"></i>Acceder
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Reportes -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-file-earmark-bar-graph-fill" style="font-size: 3rem; color: var(--color-secondary);"></i>
+                        </div>
+                        <h4>Reportes</h4>
+                        <p class="text-muted">Consulta informes y estadísticas</p>
+                        <a asp-controller="Usuarios" asp-action="ReporteUsuarios" class="btn btn-secondary w-100">
+                            <i class="bi bi-arrow-right-circle me-2"></i>Ver Reportes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Configuración -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-gear-fill" style="font-size: 3rem; color: var(--color-dark-secondary);"></i>
+                        </div>
+                        <h4>Configuración</h4>
+                        <p class="text-muted">Ajustes del sistema</p>
+                        <a href="#" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-arrow-right-circle me-2"></i>Configurar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12 mb-4">
+            <h2 class="text-center">
+                <i class="bi bi-star-fill me-2"></i>Características del Sistema
+            </h2>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3">
+                    <i class="bi bi-shield-check" style="font-size: 2.5rem; color: var(--color-primary);"></i>
+                </div>
+                <h5>Seguro</h5>
+                <p class="text-muted small">Sistema con autenticación robusta</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3">
+                    <i class="bi bi-lightning-charge" style="font-size: 2.5rem; color: var(--color-secondary);"></i>
+                </div>
+                <h5>Rápido</h5>
+                <p class="text-muted small">Respuestas instantáneas</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3">
+                    <i class="bi bi-phone" style="font-size: 2.5rem; color: var(--color-primary-light);"></i>
+                </div>
+                <h5>Responsive</h5>
+                <p class="text-muted small">Funciona en todos los dispositivos</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3">
+                    <i class="bi bi-graph-up-arrow" style="font-size: 2.5rem; color: var(--color-secondary-light);"></i>
+                </div>
+                <h5>Eficiente</h5>
+                <p class="text-muted small">Optimiza tu gestión</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-custom">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4><i class="bi bi-info-circle me-2"></i>Acerca de SICABER</h4>
+                            <p class="text-muted mb-0">
+                                SICABER es un sistema integral diseñado para gestionar todos los aspectos
+                                de tu cafetería. Desde el control de usuarios hasta reportes detallados,
+                                todo en un solo lugar.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+                            <i class="bi bi-cup-hot" style="font-size: 5rem; color: var(--color-secondary-light); opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

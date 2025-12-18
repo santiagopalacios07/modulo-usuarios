@@ -1,0 +1,56 @@
+﻿@model SICABER.Models.Usuario
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crear Cuenta - SICABER</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <div class="container">
+        <div class="row justify-content-center align-items-center" style="height:100vh">
+            <div class="col-md-5">
+                <div class="card shadow border-0">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4">☕ Únete a SICABER</h2>
+                        <p class="text-center text-muted">Crea tu cuenta de cliente</p>
+
+                        <form asp-action="Registro" method="post">
+                            <div class="mb-3">
+                                <label asp-for="NombreCompleto" class="form-label">Nombre Completo</label>
+                                <input asp-for="NombreCompleto" class="form-control" placeholder="Ej. Juan Pérez" required />
+                                <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Correo" class="form-label">Correo Electrónico</label>
+                                <input asp-for="Correo" type="email" class="form-control" placeholder="nombre@correo.com" required />
+                                <span asp-validation-for="Correo" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Password" class="form-label">Contraseña</label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Crea una clave segura" required />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-success">Registrarme</button>
+                                <a asp-action="Login" class="btn btn-link text-decoration-none">Ya tengo cuenta, iniciar sesión</a>
+                            </div>
+
+                            @if (ViewBag.Error != null)
+                            {
+                                <div class="alert alert-danger mt-3 py-2 small">@ViewBag.Error</div>
+                            }
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

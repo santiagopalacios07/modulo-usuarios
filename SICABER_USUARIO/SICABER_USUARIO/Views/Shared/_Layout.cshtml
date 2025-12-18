@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SICABER</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SICABER_USUARIO.styles.css" asp-append-version="true" />
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom shadow-sm">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-cup-hot-fill me-2"></i>
+                    <span class="brand-text">SICABER</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-4">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door me-1"></i> Inicio
+                            </a>
+                        </li>
+                        @if (Context.Session.GetString("UsuarioNombre") != null)
+                        {
+                            @* MENÚ PARA ADMINISTRADOR *@
+                            @if (Context.Session.GetString("UsuarioRol") == "Administrador")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Usuarios" asp-action="Index">
+                                        <i class="bi bi-people me-1"></i> Gestión de Usuarios
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Usuarios" asp-action="ReporteUsuarios">
+                                        <i class="bi bi-file-earmark-bar-graph me-1"></i> Reportes
+                                    </a>
+                                </li>
+                            }
+
+                            @* MENÚ PARA CAJERO *@
+                            @if (Context.Session.GetString("UsuarioRol") == "Cajero")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Cajero" asp-action="Ventas">
+                                        <i class="bi bi-cart-plus me-1"></i> Nueva Venta
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Cajero" asp-action="Historial">
+                                        <i class="bi bi-clock-history me-1"></i> Historial
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Cajero" asp-action="CierreCaja">
+                                        <i class="bi bi-lock me-1"></i> Cierre de Caja
+                                    </a>
+                                </li>
+                            }
+
+                            @* MENÚ PARA BARISTA *@
+                            @if (Context.Session.GetString("UsuarioRol") == "Barista")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Barista" asp-action="Pedidos">
+                                        <i class="bi bi-list-check me-1"></i> Pedidos
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Barista" asp-action="Produccion">
+                                        <i class="bi bi-gear me-1"></i> Producción
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Barista" asp-action="Inventario">
+                                        <i class="bi bi-box-seam me-1"></i> Inventario
+                                    </a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            @* MENÚ PARA USUARIO SIN SESIÓN *@
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Acceso" asp-action="Login">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar Sesión
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Acceso" asp-action="Registro">
+                                    <i class="bi bi-person-plus me-1"></i> Registrarse
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    @if (Context.Session.GetString("UsuarioNombre") != null)
+                    {
+                        <div class="d-flex align-items-center">
+                            <div class="user-info me-3">
+                                <span class="user-badge">
+                                    <i class="bi bi-person-circle me-1"></i>
+                                    @Context.Session.GetString("UsuarioNombre")
+                                </span>
+                            </div>
+                            <a class="btn btn-logout btn-sm" asp-area="" asp-controller="Acceso" asp-action="Logout">
+                                <i class="bi bi-box-arrow-right me-1"></i> Salir
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <main role="main" class="py-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-custom mt-auto">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <span class="footer-brand">
+                        <i class="bi bi-cup-hot-fill me-2"></i>SICABER
+                    </span>
+                    <p class="footer-text mb-0">Sistema Integral de Cafetería Berlín</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="footer-text mb-0">&copy; 2025 SICABER - Todos los derechos reservados</p>
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy" class="footer-link">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

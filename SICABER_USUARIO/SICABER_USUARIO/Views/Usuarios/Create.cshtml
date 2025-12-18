@@ -1,0 +1,182 @@
+﻿@model SICABER.Models.Usuario
+@{
+    ViewData["Title"] = "Crear Usuario";
+}
+
+<div class="container fade-in">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1>
+                        <i class="bi bi-person-plus-fill me-2"></i>Crear Nuevo Usuario
+                    </h1>
+                    <p class="text-muted">Completa el formulario para agregar un nuevo usuario al sistema</p>
+                </div>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>Volver
+                </a>
+            </div>
+
+            <!-- Formulario -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <!-- Nombre Completo -->
+                        <div class="mb-4">
+                            <label asp-for="NombreCompleto" class="form-label">
+                                <i class="bi bi-person me-2"></i>Nombre Completo
+                            </label>
+                            <input asp-for="NombreCompleto" class="form-control" placeholder="Ej: Juan Pérez García" />
+                            <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Correo Electrónico -->
+                        <div class="mb-4">
+                            <label asp-for="Correo" class="form-label">
+                                <i class="bi bi-envelope me-2"></i>Correo Electrónico
+                            </label>
+                            <input asp-for="Correo" type="email" class="form-control" placeholder="usuario@sicaber.com" />
+                            <span asp-validation-for="Correo" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Contraseña -->
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label">
+                                <i class="bi bi-lock me-2"></i>Contraseña
+                            </label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Mínimo 8 caracteres" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                            <small class="text-muted">La contraseña debe tener al menos 8 caracteres</small>
+                        </div>
+
+                        <!-- Selector de Rol -->
+                        <div class="mb-4">
+                            <label asp-for="Rol" class="form-label">
+                                <i class="bi bi-shield me-2"></i>Rol del Usuario
+                            </label>
+                            <select asp-for="Rol" class="form-select" id="selectRol">
+                                <option value="">-- Selecciona un rol --</option>
+                                <option value="Cajero">💰 Cajero</option>
+                                <option value="Barista">☕ Barista</option>
+                                <option value="Cliente">👤 Cliente</option>
+                            </select>
+                            <span asp-validation-for="Rol" class="text-danger small"></span>
+                            <small class="text-muted d-block mt-2" id="rolDescription">Selecciona el rol para ver la descripción</small>
+                        </div>
+
+                        <!-- Switch Estado Activo/Inactivo -->
+                        <div class="mb-4">
+                            <div class="card bg-light border-0">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <label class="form-label mb-0">
+                                                <i class="bi bi-toggle-on me-2"></i>Estado de la Cuenta
+                                            </label>
+                                            <p class="text-muted small mb-0">
+                                                Activa o desactiva este usuario en el sistema
+                                            </p>
+                                        </div>
+                                        <div class="form-check form-switch" style="font-size: 1.5rem;">
+                                            <input asp-for="Estado" class="form-check-input" type="checkbox"
+                                                   id="switchEstado" checked
+                                                   style="cursor: pointer; width: 3.5rem; height: 1.75rem;">
+                                            <label class="form-check-label ms-2" for="switchEstado" id="labelEstado">
+                                                <span class="badge badge-success">Activo</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-2"></i>Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-2"></i>Crear Usuario
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Información de roles -->
+            <div class="card border-0 bg-light mt-4">
+                <div class="card-body">
+                    <h5><i class="bi bi-info-circle me-2"></i>Descripción de Roles</h5>
+                    <ul class="mb-0">
+                        <li><strong>Cajero:</strong> Gestión de ventas, cobros y cierre de caja</li>
+                        <li><strong>Barista:</strong> Preparación de pedidos y gestión de producción</li>
+                        <li><strong>Cliente:</strong> Acceso básico para visualizar información</li>
+                    </ul>
+                    <div class="alert alert-info mt-3 mb-0">
+                        <i class="bi bi-shield-lock me-2"></i>
+                        <strong>Nota:</strong> Solo existe un Administrador Principal en el sistema que no puede ser modificado.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Script para el switch de estado
+        const switchEstado = document.getElementById('switchEstado');
+        const labelEstado = document.getElementById('labelEstado');
+
+        switchEstado.addEventListener('change', function() {
+            if (this.checked) {
+                labelEstado.innerHTML = '<span class="badge badge-success"><i class="bi bi-check-circle me-1"></i>Activo</span>';
+            } else {
+                labelEstado.innerHTML = '<span class="badge badge-danger"><i class="bi bi-x-circle me-1"></i>Inactivo</span>';
+            }
+        });
+
+        // Descripción dinámica de roles
+        const selectRol = document.getElementById('selectRol');
+        const rolDescription = document.getElementById('rolDescription');
+
+        const descripciones = {
+            'Cajero': '💰 Podrá gestionar ventas, cobros, registrar transacciones y realizar cierre de caja.',
+            'Barista': '☕ Tendrá acceso al módulo de producción, preparación de pedidos y gestión de inventario de café.',
+            'Cliente': '👤 Acceso limitado para visualizar información del sistema sin permisos de modificación.'
+        };
+
+        selectRol.addEventListener('change', function() {
+            const descripcion = descripciones[this.value];
+            if (descripcion) {
+                rolDescription.textContent = descripcion;
+                rolDescription.style.color = '#2D5F3F';
+                rolDescription.style.fontWeight = '500';
+            } else {
+                rolDescription.textContent = 'Selecciona el rol para ver la descripción';
+                rolDescription.style.color = '#6c757d';
+                rolDescription.style.fontWeight = '400';
+            }
+        });
+    </script>
+}
+
+<style>
+    .form-check-input:checked {
+        background-color: #2D5F3F;
+        border-color: #2D5F3F;
+    }
+
+    .form-check-input:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 0 0.25rem rgba(45, 95, 63, 0.25);
+    }
+</style>
